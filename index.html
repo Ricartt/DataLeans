@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataLens — Análise de Dados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav>
+        <a class="nav-logo" href="#">
+            <div class="logo-mark">DL</div>
+            <span class="logo-text">Data<span>Lens</span></span>
+        </a>
+        <div class="nav-links">
+            <a class="nav-link" href="#features">recursos</a>
+            <a class="nav-link" href="#app">demo</a>
+            <a class="nav-link" href="#como-funciona">como funciona</a>
+        </div>
+        <a class="nav-cta" href="#app">Começar agora →</a>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#features" onclick="closeMobileMenu()">recursos</a>
+        <a href="#app" onclick="closeMobileMenu()">demo</a>
+        <a href="#como-funciona" onclick="closeMobileMenu()">como funciona</a>
+        <a href="#app" class="mob-cta" onclick="closeMobileMenu()">Começar agora →</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+
+        <div class="hero-eyebrow">análise de dados com IA</div>
+
+        <h1>Seus dados.<br><em>Seus insights.</em></h1>
+
+        <p class="hero-sub">
+            Carregue qualquer arquivo CSV, JSON ou TSV e obtenha análises completas,
+            visualizações automáticas e insights gerados por inteligência artificial em segundos.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#app" class="btn-primary">
+                <span>Analisar agora</span>
+                <span>→</span>
+            </a>
+            <a href="#features" class="btn-secondary">
+                <span>Ver recursos</span>
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-num">4<span>+</span></div>
+                <div class="hero-stat-label">formatos</div>
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">100<span>%</span></div>
+                <div class="hero-stat-label">gratuito</div>
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">0<span>s</span></div>
+                <div class="hero-stat-label">de espera</div>
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">∞</div>
+                <div class="hero-stat-label">análises</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="section-tag">recursos</div>
+        <h2 class="section-title">Tudo que você precisa para entender seus dados</h2>
+        <p class="section-sub">Do upload à análise em menos de 5 segundos. Sem configuração, sem código.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon purple">📊</div>
+                <div class="feature-title">Gráficos automáticos</div>
+                <div class="feature-desc">Histogramas, donut charts e scatter plots gerados automaticamente com base nos
+                    tipos de dados detectados.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon yellow">🔍</div>
+                <div class="feature-title">Detecção de tipos</div>
+                <div class="feature-desc">Identifica automaticamente colunas numéricas, texto, datas e booleanos sem
+                    nenhuma configuração manual.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon pink">⚡</div>
+                <div class="feature-title">Estatísticas instantâneas</div>
+                <div class="feature-desc">Média, mediana, desvio padrão, mín/máx e soma calculados para todas as colunas
+                    numéricas.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">✅</div>
+                <div class="feature-title">Qualidade dos dados</div>
+                <div class="feature-desc">Visibilidade completa sobre valores ausentes, completude por coluna e
+                    integridade do dataset.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon amber">🤖</div>
+                <div class="feature-title">Insights com IA</div>
+                <div class="feature-desc">Análise automática identifica padrões, anomalias e pontos de atenção
+                    relevantes no seu conjunto de dados.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">📁</div>
+                <div class="feature-title">Múltiplos arquivos</div>
+                <div class="feature-desc">Carregue e navegue entre vários arquivos simultaneamente — CSV, JSON, TSV e
+                    TXT suportados.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="app-section" id="app">
+        <div class="app-container">
+            <div class="app-header">
+                <div class="section-tag" style="justify-content:center;display:flex">painel interativo</div>
+                <h2 class="section-title" style="text-align:center;max-width:100%;margin:14px auto 0">Experimente agora
+                    mesmo</h2>
+                <p class="section-sub" style="text-align:center;max-width:100%;margin:12px auto 0">Arraste um arquivo
+                    para o painel abaixo e veja a análise acontecer em tempo real.</p>
+            </div>
+
+            <div style="height:32px"></div>
+
+            <div class="dashboard-wrap">
+                <!-- topbar -->
+                <div class="dash-topbar">
+                    <div class="dash-title">
+                        <div class="dots-group">
+                            <div class="dash-dot dot-red"></div>
+                            <div class="dash-dot dot-yellow"></div>
+                            <div class="dash-dot dot-green"></div>
+                        </div>
+                        DataLens — painel de análise
+                    </div>
+                    <div class="live-badge" id="status-badge">aguardando arquivo</div>
+                </div>
+
+                <div class="dash-layout">
+                    <div class="dash-sidebar">
+                        <div class="sidebar-top">
+                            <div>
+                                <div class="s-label">carregar dados</div>
+                                <input type="file" id="file-input" multiple accept=".csv,.json,.txt,.tsv"
+                                    style="display:none">
+                                <div class="upload-zone" id="upload-zone">
+                                    <div class="upload-zone-icon">📂</div>
+                                    <p><strong>Arraste arquivos aqui</strong><br>ou clique para selecionar</p>
+                                    <p class="ft">CSV · JSON · TXT · TSV</p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="s-label">arquivos</div>
+                                <div class="file-list" id="file-list">
+                                    <div style="font-size:12px;color:var(--text3);text-align:center;padding:12px 0">
+                                        nenhum arquivo ainda</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-bottom">
+                            <div class="s-label" style="margin-bottom:10px">análises rápidas</div>
+                            <button class="q-btn" onclick="quickQuery('Resumo estatístico completo dos dados')">📊
+                                resumo estatístico</button>
+                            <button class="q-btn" onclick="quickQuery('Detectar valores ausentes e anomalias')">🔍 dados
+                                ausentes</button>
+                            <button class="q-btn" onclick="quickQuery('Distribuição das colunas numéricas')">📈
+                                distribuição</button>
+                            <button class="q-btn" onclick="quickQuery('Correlações entre variáveis')">🔗
+                                correlações</button>
+                        </div>
+                    </div>
+
+                    <div class="dash-content" id="dash-content">
+                        <div class="empty-state" id="empty-state">
+                            <div class="empty-icon-big">🔬</div>
+                            <h2>pronto para analisar</h2>
+                            <p>carregue um arquivo CSV, JSON, TXT ou TSV para começar. a análise acontece
+                                automaticamente.</p>
+                            <div class="empty-formats">
+                                <span class="fmt-badge">CSV</span>
+                                <span class="fmt-badge">JSON</span>
+                                <span class="fmt-badge">TSV</span>
+                                <span class="fmt-badge">TXT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+        <div class="section-tag">como funciona</div>
+        <h2 class="section-title">Análise em 3 passos simples</h2>
+        <p class="section-sub">Sem cadastro, sem instalação. Funciona direto no navegador.</p>
+
+        <div class="steps-row">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <div class="step-title">Carregue seu arquivo</div>
+                <div class="step-desc">Arraste qualquer arquivo CSV, JSON, TSV ou TXT para o painel. Suporte a múltiplos
+                    arquivos simultâneos e detecção automática de codificação.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <div class="step-title">Análise automática</div>
+                <div class="step-desc">O sistema detecta tipos de dados, calcula estatísticas descritivas, identifica
+                    valores ausentes e gera visualizações adequadas ao seu dataset.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <div class="step-title">Explore e interprete</div>
+                <div class="step-desc">Navegue pelas abas de esquema, prévia e estatísticas. Use as análises rápidas
+                    para aprofundar a investigação com auxílio de IA.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Pronto para começar?</h2>
+            <p>Carregue seu primeiro arquivo agora e descubra o que seus dados têm a dizer. Gratuito, rápido e sem
+                necessidade de cadastro.</p>
+            <a href="#app" class="btn-primary" style="font-size:15px;padding:14px 36px;display:inline-flex">
+                Analisar meus dados →
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <span>© 2026 DataLens — análise de dados no navegador</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
