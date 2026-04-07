@@ -3,7 +3,6 @@ let activeFile = null;
 let parsedData = null;
 let chartInstances = [];
 
-// ================= CORRELAÇÃO =================
 function getCorrelation(x, y) {
     const n = x.length;
     const meanX = x.reduce((a,b)=>a+b,0) / n;
@@ -45,7 +44,6 @@ function correlationMatrix(data, numCols) {
     return matrix;
 }
 
-// ================= OUTLIERS =================
 function detectOutliers(data, col) {
     const vals = data.map(r => parseFloat(r[col])).filter(v => !isNaN(v));
     const mean = vals.reduce((a,b)=>a+b,0) / vals.length;
@@ -361,6 +359,14 @@ function renderDashboard(file) {
       
     }
 
+        html += `
+    <div style="margin-bottom:16px">
+    <button class="btn-primary" onclick="explicarDados()">
+         Explicar meus dados
+    </button>
+    </div>
+    `;
+
     const insights = [];
     if (missing > 0) insights.push(`${missing.toLocaleString('pt-BR')} valores ausentes detectados (${Math.round(missing / totalCells * 100)}% do total). Considere imputação ou remoção de registros incompletos.`);
     if (numCols.length > 0) {
@@ -385,6 +391,8 @@ function renderDashboard(file) {
         ${insights.map(i => `<div class="insight"><div class="insight-dot"></div><span>${i}</span></div>`).join('')}
       </div>
     </div>`;
+
+    html += `<div id="explicacao-box"></div>`;
 
     document.getElementById('dash-content').innerHTML = html;
 
@@ -434,6 +442,105 @@ function renderDashboard(file) {
     }
 }
 
+function explicarDados() {
+  if (!parsedData) return;
+
+  const data = parsedData;
+  const total = data.length;
+  const types = inferTypes(data);
+  const cols = Object.keys(types);
+  const numCols = cols.filter((c) => types[c] === "number");
+  const insights = [];
+
+
+  let texto = `Analisando ${total} registros com ${cols.length} colunas.\n\n`;
+
+  cols.forEach((col) => {
+    const vals = data.map((r) => r[col]).filter((v) => v !== "" && v != null);
+    const completeness = (vals.length / total) * 100;
+
+    if (completeness === 100) {
+      insights.push(`✔ "${col}" está completa (sem valores ausentes)`);
+    } else if (completeness < 80) {
+      insights.push(
+        `⚠️ "${col}" tem muitos valores ausentes (${Math.round(completeness)}%)`,
+      );
+    }
+  });
+
+  numCols.forEach((col) => {
+    const s = getStats(data, col);
+    if (!s) return;
+
+    const cv = s.std / Math.abs(s.mean);
+
+    if (cv > 1) {
+      insights.push(
+        `📊 "${col}" tem alta variabilidade → dados muito dispersos`,
+      );
+    }
+
+    if (s.mean > s.median) {
+      insights.push(
+        `📈 "${col}" possui tendência a valores altos (assimetria positiva)`,
+      );
+    } else if (s.mean < s.median) {
+      insights.push(`📉 "${col}" possui tendência a valores baixos`);
+    }
+
+    const outliers = detectOutliers(data, col);
+    if (outliers > 0) {
+      insights.push(
+        `🚨 "${col}" possui ${outliers} valores fora do padrão (outliers)`,
+      );
+    }
+  });
+
+  const corr = correlationMatrix(data, numCols);
+
+  corr.forEach((row) => {
+    Object.entries(row.values).forEach(([col2, val]) => {
+      if (row.col !== col2 && Math.abs(val) > 0.7) {
+        insights.push(
+          `🔗 "${row.col}" e "${col2}" têm forte relação (${val.toFixed(2)})`,
+        );
+      }
+    });
+  });
+
+  cols
+    .filter((c) => types[c] === "string")
+    .forEach((col) => {
+      const counts = {};
+      data.forEach((r) => {
+        const v = r[col] || "vazio";
+        counts[v] = (counts[v] || 0) + 1;
+      });
+
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+
+      if (top && top[1] / total > 0.5) {
+        insights.push(
+          `🧩 "${col}" é dominada por "${top[0]}" (${Math.round(
+            (top[1] / total) * 100,
+          )}%)`,
+        );
+      }
+    });
+
+  texto += `Insights encontrados:\n\n`;
+  texto += insights.map((i) => `• ${i}`).join("\n");
+
+  texto += `\n\n💡 Recomendação: investigue variáveis com maior variação e possíveis relações entre elas.`;
+
+  document.getElementById("explicacao-box").innerHTML = `
+    <div class="ai-box">
+        <div class="ai-title">Análise avançada dos dados</div>
+        <pre style="white-space: pre-wrap;">${texto}</pre>
+    </div>
+  `;
+}
+
 document.querySelectorAll(".step-card").forEach((card) => {
   card.addEventListener("mousemove", (e) => {
     const rect = card.getBoundingClientRect();
@@ -467,6 +574,7 @@ function quickQuery(query) {
     const msg = `${query}\n\nDataset: ${parsedData.length} linhas, ${cols.length} colunas (${cols.join(', ')})\n\nPrimeiras linhas:\n${preview}`;
     alert('Análise rápida:\n\n' + msg.substring(0, 300) + '...\n\n(Integre com sua API de IA para análise completa)');
 }
+
 
 hamburger.addEventListener('click', () => {
     const isOpen = mobileMenu.classList.toggle('open');
